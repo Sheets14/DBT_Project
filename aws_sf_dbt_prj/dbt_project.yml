@@ -1,0 +1,46 @@
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: aws_sf_dbt_prj
+version: '1.0.0'
+config-version: 2
+
+# This setting configures which "profile" dbt uses for this project.
+profile: aws_sf_dbt_prj
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - target
+  - dbt_packages
+
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+# In this example config, we tell dbt to build all models in the example/
+# directory as views. These settings can be overridden in the individual model
+# files using the `{{ config(...) }}` macro.
+#manage if table or view from always here.
+models:
+  aws_sf_dbt_prj:
+    bronze:
+      +materialized: table
+      +schema: bronze   #doing this created a new schema dbt_schema_bronze in the AIRBNB database.
+       #This is because we have set the schema in the profile.yml file as dbt_schema. So, dbt will create a new schema with the name dbt_schema_bronze and create the table inside it. So now we need to change the macros file, such that it is removed(dw, u dont have to build it, we have to use it)
+    silver:
+      +materialized: table
+      +schema: silver
+    gold:
+      +materialized: table
+      +schema: gold
+      ephemeral:
+        +materialized: ephemeral

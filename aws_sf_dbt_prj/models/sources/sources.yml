@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: staging
+    database: AIRBNB
+    schema: staging
+    tables:
+      - name: listings
+        description: "This table contains the Airbnb listings data."
+      - name: bookings
+        description: "This table contains the Airbnb bookings data."
+      - name: hosts

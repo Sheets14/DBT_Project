@@ -1,0 +1,35 @@
+aws_sf_dbt_prj:
+  outputs:
+    dev:
+      account: HSIJNPU-XL98171
+      database: AIRBNB
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: ACCOUNTADMIN
+      schema: dbt_schema
+      threads: 1
+      type: snowflake
+      user: SHEETS14
+      warehouse: COMPUTE_WH
+  target: dev
+dbtproject:
+  outputs:
+    dev:
+      catalog: workspace
+      host: dbc-8e210221-c30b.cloud.databricks.com
+      http_path: /sql/1.0/warehouses/2fe6e11559f551ea
+      schema: source
+      threads: 1
+      token: "{{ env_var('DATABRICKS_TOKEN') }}"
+      type: databricks
+  target: dev
+sheets:
+  outputs:
+    dev:
+      catalog: workspace
+      host: dbc-8e210221-c30b.cloud.databricks.com
+      http_path: /sql/1.0/warehouses/2fe6e11559f551ea
+      schema: source
+      threads: 1
+      token: "{{ env_var('DATABRICKS_TOKEN') }}"
+      type: databricks
+  target: dev
